@@ -1,0 +1,418 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f6f3ff;
+  color: #222;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.todo-app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px 20px;
+}
+
+.todo-card {
+  width: 100%;
+  max-width: 620px;
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(103, 43, 224, 0.12);
+}
+
+.app-title {
+  margin: 0;
+  font-size: 32px;
+  color: #672be0;
+}
+
+.app-description {
+  margin: 8px 0 24px;
+  color: #666;
+}
+
+.date-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: #f4f0ff;
+}
+
+.week-navigation {
+  margin-bottom: 22px;
+  padding: 12px;
+  border-radius: 16px;
+  background-color: #f4f0ff;
+}
+
+.week-navigation-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.week-title {
+  min-width: 0;
+  margin: 0;
+  color: #222;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.week-date-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.week-date-button {
+  min-width: 0;
+  min-height: 86px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 6px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #555;
+}
+
+.week-date-button:hover {
+  border-color: rgba(103, 43, 224, 0.35);
+  color: #672be0;
+}
+
+.week-date-button.today {
+  border-color: #672be0;
+}
+
+.week-date-button.selected {
+  background-color: #672be0;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(103, 43, 224, 0.22);
+}
+
+.week-date-day {
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.week-date-number {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.week-date-count {
+  font-size: 12px;
+}
+
+.date-button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #672be0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.date-button:hover {
+  background-color: #672be0;
+  color: #ffffff;
+}
+
+.selected-date-text {
+  margin: 0;
+  color: #222;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+.todo-input,
+.todo-edit-input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.todo-input {
+  flex: 1;
+}
+
+.todo-input:focus,
+.todo-edit-input:focus {
+  border-color: #672be0;
+  box-shadow: 0 0 0 3px rgba(103, 43, 224, 0.12);
+}
+
+.importance-select {
+  width: 130px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #333;
+  font-size: 14px;
+  font-weight: bold;
+  outline: none;
+}
+
+.importance-select:focus {
+  border-color: #672be0;
+  box-shadow: 0 0 0 3px rgba(103, 43, 224, 0.12);
+}
+
+.add-button {
+  padding: 0 18px;
+  border: none;
+  border-radius: 12px;
+  background-color: #672be0;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.add-button:hover {
+  background-color: #5622bd;
+}
+
+.message-text {
+  min-height: 22px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: #e03131;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px;
+  border-radius: 14px;
+  background-color: #f4f0ff;
+}
+
+.filter-tab {
+  flex: 1;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: transparent;
+  color: #666;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.filter-tab:hover {
+  color: #672be0;
+}
+
+.filter-tab.active {
+  background-color: #672be0;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(103, 43, 224, 0.22);
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  border: 1px solid #eee;
+  border-radius: 14px;
+  background-color: #fafafa;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.importance-tag {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.importance-tag.very-important {
+  background-color: #ffe3e3;
+  color: #d12b2b;
+}
+
+.importance-tag.important {
+  background-color: #fff3bf;
+  color: #b7791f;
+}
+
+.importance-tag.not-important {
+  background-color: #e8f7ee;
+  color: #248a4b;
+}
+
+.todo-text {
+  display: block;
+  word-break: break-word;
+  font-size: 15px;
+}
+
+.todo-text.completed {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.todo-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.action-button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.edit-button {
+  background-color: #eee7ff;
+  color: #672be0;
+}
+
+.complete-button,
+.save-button {
+  background-color: #e8f7ee;
+  color: #248a4b;
+}
+
+.delete-button,
+.cancel-button {
+  background-color: #ffe8e8;
+  color: #d12b2b;
+}
+
+.action-button:hover {
+  opacity: 0.8;
+}
+
+.empty-text {
+  margin: 24px 0 0;
+  color: #999;
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .todo-card {
+    padding: 24px;
+  }
+
+  .date-navigation {
+    gap: 8px;
+  }
+
+  .week-navigation-header {
+    gap: 8px;
+  }
+
+  .week-title {
+    font-size: 14px;
+  }
+
+  .week-date-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .week-date-button {
+    min-height: 76px;
+  }
+
+  .date-button {
+    padding: 9px 12px;
+  }
+
+  .selected-date-text {
+    font-size: 14px;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .importance-select,
+  .add-button {
+    width: 100%;
+    height: 46px;
+  }
+
+  .filter-tabs {
+    flex-direction: column;
+  }
+
+  .todo-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .todo-actions {
+    width: 100%;
+  }
+
+  .action-button {
+    flex: 1;
+  }
+}

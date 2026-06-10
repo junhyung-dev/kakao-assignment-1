@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vanilla JS Todo App</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="todo-app">
+      <section class="todo-card">
+        <h1 class="app-title">Todo App</h1>
+        <p class="app-description">날짜별로 오늘 해야 할 일을 정리해보세요.</p>
+
+        <div class="date-navigation">
+          <button id="previous-date-button" class="date-button" type="button">
+            이전
+          </button>
+
+          <p id="selected-date-text" class="selected-date-text"></p>
+
+          <button id="next-date-button" class="date-button" type="button">
+            다음
+          </button>
+        </div>
+
+        <div class="todo-form">
+          <input
+            id="todo-input"
+            class="todo-input"
+            type="text"
+            placeholder="할 일을 입력하세요"
+          />
+
+          <select id="importance-select" class="importance-select">
+            <option value="very-important">매우중요</option>
+            <option value="important">중요</option>
+            <option value="not-important">별로 안중요</option>
+          </select>
+
+          <button id="add-todo-button" class="add-button" type="button">
+            추가
+          </button>
+        </div>
+
+        <p id="message-text" class="message-text"></p>
+
+        <div class="filter-tabs">
+          <button class="filter-tab active" type="button" data-filter="all">
+            전체
+          </button>
+          <button class="filter-tab" type="button" data-filter="active">
+            진행 중
+          </button>
+          <button class="filter-tab" type="button" data-filter="completed">
+            완료
+          </button>
+        </div>
+
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
